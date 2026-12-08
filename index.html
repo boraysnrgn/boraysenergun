@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boray Şenergün Ses Mühendisi</title>
+<meta name="claude:search" content="Bir ses mühendisinin portfolyo sitesi. Ziyaretçi çalışılan şarkıları role göre süzer, arar ve referans listesini kopyalar. Üstte sade, endüstriyel bir donanım paneli gibi çizilmiş rol kanalları (fader, düğme, turuncu vurgu), altta stüdyo kredi tablosu, hizmetler, deneyim, eğitim ve iletişim yer alır. Ses mühendisi özgeçmişi, credits listesi, stüdyo portfolyosu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a personal site that reads like a well-made piece of audio hardware: quiet, exact, a little playful
+   IDEA a minimal hardware panel: roles are channels on a flat aluminium face, the credits are its printed spec sheet
+   PICTURE a wide panel of channels with hairline fader tracks, square caps and round knobs; cap height is the song count, the active channel turns orange
+   COLOUR warm aluminium grey ground, black ink, one signal orange; night is the same panel in black anodised
+   TYPE Inter Tight 500 for display and text, IBM Plex Mono for numbers and small labels
+   LAYOUT laptop: name and figures across the top, panel full width beneath; phone: name, panel scrolls sideways, table stacks */
+:root{color-scheme:light;--bg:#e6e6e1;--panel:#f3f3ef;--ink:#0d0d0d;--mute:#6c6c66;--line:#c9c9c3;--dot:#cfcfc8;--or:#ff5000}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0e0f;--panel:#18181a;--ink:#ecece7;--mute:#8d8d88;--line:#2e2e31;--dot:#262628}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0f;--panel:#18181a;--ink:#ecece7;--mute:#8d8d88;--line:#2e2e31;--dot:#262628}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:18px}
+a{color:inherit}
+.mono,.cnt,.stats strong,.yr,.lbl,th{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:12px max(5vw,16px)}
+nav b{font-weight:600;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--or)}
+nav a{text-decoration:none;font-size:15px;padding:8px 0;white-space:nowrap;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{padding-top:clamp(36px,6vw,88px)}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero .lead{max-width:56ch;font-size:17px;margin:16px 0 0;color:var(--mute)}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px}
+.stats{display:flex;gap:32px;flex-wrap:wrap}
+.stats div{font-size:14px;color:var(--mute);line-height:1.3}
+.stats strong{display:block;font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.03em}
+.console{margin-top:40px;background:var(--panel);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:14px 14px;border:1px solid var(--line);border-radius:14px;padding:22px;overflow-x:auto}
+.strips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(96px,1fr);min-width:min-content}
+.ch{all:unset;-webkit-appearance:none;appearance:none;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 10px 4px;border-left:1px solid var(--line);color:var(--ink);min-height:300px}
+.ch:first-child{border-left:0}
+.ch:focus-visible{outline:2px solid var(--or);outline-offset:-2px;border-radius:6px}
+.lbl{flex:none;font-size:13px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.ch[aria-pressed=true] .lbl{flex:none;color:var(--ink)}
+.ch[aria-pressed=true] .lbl::before{background:var(--or)}
+.knob{display:block;flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);position:relative}
+.knob::after{content:"";position:absolute;left:50%;top:3px;width:1.5px;height:12px;background:var(--ink);transform-origin:50% 14.5px;transform:translateX(-50%) rotate(var(--r,0deg))}
+.slot{display:block;position:relative;width:24px;flex:1 0 170px;min-height:170px}
+.slot::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:var(--ink);transform:translateX(-50%)}
+.slot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 15px);-webkit-mask:linear-gradient(90deg,#000 0 7px,transparent 7px 17px,#000 17px);mask:linear-gradient(90deg,#000 0 7px,transparent 7px 17px,#000 17px)}
+.cap{display:block;position:absolute;z-index:1;left:50%;width:24px;height:12px;transform:translate(-50%,50%);bottom:var(--h);background:var(--ink);border-radius:2px;transition:bottom .5s cubic-bezier(.2,.8,.2,1),background .2s}
+.ch:hover .cap{background:color-mix(in srgb,var(--or) 60%,var(--ink))}
+.ch[aria-pressed=true] .cap{background:var(--or)}
+.cnt{font-size:26px;line-height:1;letter-spacing:-.03em}
+.ch[aria-pressed=true] .cnt{color:var(--or)}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin:0 0 22px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+input[type=search]{font:16px "Inter Tight",sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);width:min(300px,100%)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+button.btn{font:500 15px "Inter Tight",sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--or);color:#fff;cursor:pointer}
+button.btn:hover{background:#e64800}
+button.btn:active{transform:translateY(1px)}
+.scroll{overflow-x:auto}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.subs[hidden]{display:none}
+.chip{font:500 15px "Inter Tight",sans-serif;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip span{font-family:"IBM Plex Mono",monospace;font-size:13px;margin-left:6px;opacity:.7}
+.tag.sub{border-color:var(--line);color:var(--mute)}
+.orig{font-size:13px;color:var(--mute);margin-top:6px}
+table{width:100%;border-collapse:collapse;border-top:1.5px solid var(--ink)}
+th{text-align:left;font-size:13px;font-weight:400;color:var(--mute);padding:12px 14px 12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:16px 14px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td .t{font-weight:500;font-size:17px}
+td .s{color:var(--mute);font-size:15px}
+.roles{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--ink);white-space:nowrap}
+.yr{white-space:nowrap;font-size:15px}
+td a{white-space:nowrap;text-decoration:none;border-bottom:1.5px solid var(--or)}
+.empty{padding:28px 0;text-align:center;color:var(--mute)}
+.sample{font-size:13px;color:var(--mute);margin:10px 0 0}
+.toast{font-size:14px;color:var(--mute);min-height:1.4em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.card{border-top:1.5px solid var(--ink);padding-top:18px}
+.card h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--or);margin-right:10px;vertical-align:1px}
+.card p{margin:10px 0 0;color:var(--mute)}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+dl{margin:22px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px;border-top:1.5px solid var(--ink)}
+dt,dd{padding:11px 0;border-bottom:1px solid var(--line)}
+dt{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute)}
+dd{margin:0}
+.sm{color:var(--mute);font-size:15px}
+.about p{margin:16px 0 0;max-width:60ch;color:var(--mute)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .two{align-items:end}
+.contact p{max-width:52ch;margin:14px 0 0;opacity:.75}
+.mail{font-size:clamp(22px,3.2vw,34px);letter-spacing:-.02em;overflow-wrap:anywhere}
+.contact .links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:18px}
+.contact .links a{text-decoration:none;border-bottom:1.5px solid var(--or)}
+footer{font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav b{width:100%}.ch{min-height:250px;padding:6px 4px 4px}.console{padding:14px 6px;overflow-x:visible}.strips{grid-auto-columns:minmax(0,1fr);min-width:0}.lbl{white-space:normal;text-align:center;font-size:12px;line-height:1.2;min-height:2.4em;align-items:flex-start}.lbl::before{display:none}.ch[aria-pressed=true] .lbl{color:var(--or)}.stack thead{display:none}.stack tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left;flex:none}.stack td .roles{justify-content:flex-end}.stack td:first-child{display:block;text-align:left;padding-bottom:8px}.stack td:first-child::before{display:none}}
+@media(prefers-reduced-motion:reduce){.cap{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Ana menü"><div class="wrap">
+  <b>Boray Şenergün</b>
+  <a href="#krediler">Krediler</a>
+  <a href="#hizmetler">Hizmetler</a>
+  <a href="#deneyim">Deneyim</a>
+  <a href="#hakkimda">Hakkımda</a>
+</div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Boray Şenergün<br>Ses mühendisi</h1>
+        <p class="lead">İzmir merkezli ses mühendisi ve yardımcı prodüktör. Kayıt, miks ve mastering, akustik projelendirme ve ses tasarımı. Aşağıda çalıştığım şarkılar, her birinde üstlendiğim rolle birlikte listeli.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="console" role="group" aria-label="Rollere göre süz">
+      <div class="strips" id="strips"></div>
+    </div>
+    <p class="note">Bir kanala bas, projeler o başlığa göre süzülsün. Fader yüksekliği o başlıktaki şarkı sayısı. Prodüksiyon kendi içinde aranje, edit ve session musician olarak ayrılır.</p>
+  </div>
+</header>
+
+<main>
+<section class="band" id="krediler">
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <h2 id="ctitle">Tüm projeler</h2>
+        <p class="sample">Roller Spotify ve Genius kredilerinden alındı.</p>
+      </div>
+      <div class="tools">
+        <label for="q" style="position:absolute;left:-9999px">Şarkı, sanatçı veya şirket ara</label>
+        <input type="search" id="q" placeholder="Şarkı, sanatçı, şirket ara">
+        <button class="btn" id="copy" type="button">Referans listesini kopyala</button>
+      </div>
+    </div>
+    <div class="subs" id="subs" role="group" aria-label="Prodüksiyon alt başlıkları" hidden></div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Şarkı</th><th>Rolüm</th><th>Plak şirketi</th><th>Yıl</th><th>Dinle</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="toast" id="toast" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band alt" id="hizmetler">
+  <div class="wrap">
+    <h2>Neler yapıyorum</h2>
+    <div class="grid3">
+      <div class="card"><h3>Kayıt, miks ve mastering</h3><p>Stüdyo kurulumundan enstrüman seçimine, kayıttan miks ve mastering'e kadar şarkının bütün teknik süreci.</p></div>
+      <div class="card"><h3>Akustik projelendirme</h3><p>Stüdyo ve mekânlar için akustik danışmanlık, Odeon ile simülasyon ve SketchUp, Twinmotion ile görselleştirme.</p></div>
+      <div class="card"><h3>Ses tasarımı</h3><p>Oyun ve interaktif projeler için ses tasarımı, Unity entegrasyonu ve TouchDesigner ile görsel-işitsel işler.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="deneyim">
+  <div class="wrap two">
+    <div>
+      <h2>Deneyim</h2>
+      <dl>
+        <dt>2024–2025</dt><dd><b>FONO Müzik</b><br><span class="sm">Ses mühendisi ve yardımcı prodüktör</span></dd>
+        <dt>2023–2024</dt><dd><b>Hakuna Studio</b><br><span class="sm">Akustik danışmanlık ve projelendirme</span></dd>
+        <dt>2022–2023</dt><dd><b>CrossBone Game Studio</b><br><span class="sm">Ses tasarımı ve Unity entegrasyonu</span></dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Eğitim ve araçlar</h2>
+      <dl>
+        <dt>Eğitim</dt><dd>Dokuz Eylül Üniversitesi, Müzik Teknolojisi<br><span class="sm">Fen Bilimleri Lisesi</span></dd>
+        <dt>Programlar</dt><dd>Pro Tools ve diğer DAW'lar, Odeon, SketchUp, Twinmotion, TouchDesigner, Adobe uygulamaları</dd>
+        <dt>Diller</dt><dd>Türkçe, İngilizce (ileri), Almanca (konuşma)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band alt about" id="hakkimda">
+  <div class="wrap two">
+    <div>
+      <h2>Hakkımda</h2>
+      <p>Müzik Teknolojisi eğitimi almış bir ses mühendisi ve prodüktörüm. Stüdyo kurulumlarından enstrüman seçimine, kayıt, miks ve mastering süreçlerinden sahne ekipmanlarının yönetimine ve akustik projelendirmeye kadar geniş bir alanda çalıştım.</p>
+      <p>Bu deneyim sayesinde müşterinin ihtiyacını doğru analiz edip beklentisine en uygun teknik çözümü sunmaya odaklanıyorum.</p>
+    </div>
+    <div>
+      <h2>Kredilerin doğrulanması</h2>
+      <p>Her şarkıya Spotify, Apple Music veya YouTube bağlantısı ekliyorum; adım yayındaki kredilerde geçtiği için liste kendiliğinden referans oluyor. Listeyi yukarıdaki düğmeyle kopyalayıp başvurularda kullanabilirsiniz.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>© 2026 Boray Şenergün</span><span>Ses mühendisliği, akustik, ses tasarımı</span></div></footer>
+
+<script>
+{
+const ROLES=[
+  {id:"prod",tr:"Prodüksiyon",en:"Production",sc:"Prodüksiyon"},
+  {id:"mix",tr:"Mix & mastering",en:"Mixing & Mastering",sc:"Mix & master"},
+  {id:"rec",tr:"Kayıt mühendisi",en:"Recording Engineer",sc:"Kayıt müh."}
+];
+const SUBS=[
+  {id:"aranje",tr:"Aranje",en:"Arrangement"},
+  {id:"edit",tr:"Edit",en:"Editing"},
+  {id:"session",tr:"Session musician",en:"Session Musician"},
+  {id:"drums",tr:"Davul kaydı",en:"Drum Recording",g:"rec"}
+];
+const CREDITS=[
+  {song:"Kim Beni Alkışlar",artist:"Giray Şipit",release:"Gram Müzik Üretim",studio:"",year:null,roles:["prod"],subs:["aranje","edit"],orig:"Aranjör",link:"https://open.spotify.com/search/Kim%20Beni%20Alk%C4%B1%C5%9Flar%20Giray%20%C5%9Eipit"},
+  {song:"Hikayemiz",artist:"Meryem Cantekin",release:"Gram Müzik Üretim",studio:"",year:null,roles:["prod","mix"],subs:["aranje"],orig:"Aranjör",link:"https://open.spotify.com/search/Hikayemiz%20Meryem%20Cantekin"},
+  {song:"Yalan",artist:"Diyar Tekin",release:"GGM",studio:"",year:null,roles:["prod"],subs:["aranje"],orig:"Aranjör",link:"https://open.spotify.com/search/Yalan%20Diyar%20Tekin"},
+  {song:"Gözlerinin Esiriyim",artist:"Diyar Tekin",release:"GGM",studio:"",year:null,roles:["prod","rec"],subs:["aranje","edit","drums"],orig:"Aranjör, Prodüktör",link:"https://open.spotify.com/search/G%C3%B6zlerinin%20Esiriyim%20Diyar%20Tekin"},
+  {song:"Gözler",artist:"Selleany",release:"Artbender",studio:"",year:null,roles:["prod","mix"],subs:[],orig:"Stüdyo prodüktörü",link:"https://open.spotify.com/search/G%C3%B6zler%20Selleany"},
+  {song:"Başa Sardın",artist:"Selleany",release:"Fono Müzik Üretim",studio:"",year:null,roles:["prod","mix"],subs:["aranje"],orig:"Aranjör, Prodüktör",link:"https://open.spotify.com/search/Ba%C5%9Fa%20Sard%C4%B1n%20Selleany"},
+  {song:"Sen Benim Başıma Gelen En Güzel Şey",artist:"Koyu",release:"Fono Müzik Üretim",studio:"Pür Recording Studio",year:2022,roles:["prod"],subs:["session"],orig:"Bas gitar",link:"https://open.spotify.com/track/71FCChMWw5JpeSjnrVcKsq"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=Object.fromEntries(ROLES.map(r=>[r.id,r])),S=Object.fromEntries(SUBS.map(r=>[r.id,r]));
+let role="all",sub="all",q="";
+try{const s=localStorage.getItem("credRole2");if(s&&(s==="all"||R[s]))role=s}catch(e){}
+
+const count=id=>id==="all"?CREDITS.length:CREDITS.filter(c=>c.roles.includes(id)).length;
+const max=Math.max(1,...ROLES.map(r=>count(r.id)));
+const strips=document.getElementById("strips");
+const chans=[{id:"all",sc:"Tümü",tr:"Tüm projeler"},...ROLES];
+strips.innerHTML=chans.map((r,i)=>{
+  const n=count(r.id),lv=r.id==="all"?1:n/max;
+  return `<button class="ch" type="button" data-r="${r.id}" aria-pressed="false" aria-label="${esc(r.tr)}: ${n} şarkı">
+    <span class="lbl">${esc(r.sc.toLocaleLowerCase("tr"))}</span>
+    <span class="knob" style="--r:${-120+((i*71)%240)}deg"></span>
+    <span class="slot"><span class="cap" style="--h:${(6+lv*88).toFixed(1)}%"></span></span>
+    <span class="cnt">${String(n).padStart(2,"0")}</span>
+  </button>`}).join("");
+
+const subsEl=document.getElementById("subs");
+const prodN=c=>c.roles.includes("prod");
+subsEl.innerHTML=[{id:"all",tr:"Tüm prodüksiyon"},...SUBS.filter(x=>!x.g)].map(x=>{
+  const n=CREDITS.filter(c=>prodN(c)&&(x.id==="all"||c.subs.includes(x.id))).length;
+  return `<button class="chip" type="button" data-s="${x.id}" aria-pressed="false">${esc(x.tr)}<span>${n}</span></button>`}).join("");
+
+const artists=new Set(CREDITS.map(c=>c.artist)).size;
+const labels=new Set(CREDITS.map(c=>c.release).filter(Boolean)).size;
+const years=CREDITS.map(c=>c.year).filter(Boolean);
+document.getElementById("stats").innerHTML=
+  `<div><strong>${CREDITS.length}</strong>şarkı</div><div><strong>${artists}</strong>sanatçı</div><div><strong>${labels}</strong>plak şirketi</div>${years.length===CREDITS.length?`<div><strong>${Math.min(...years)}–${Math.max(...years)}</strong>yıllar</div>`:""}`;
+
+const rows=document.getElementById("rows"),title=document.getElementById("ctitle");
+const list=()=>{
+  const k=q.trim().toLocaleLowerCase("tr");
+  return CREDITS.filter(c=>(role==="all"||c.roles.includes(role))&&(role!=="prod"||sub==="all"||c.subs.includes(sub))&&(!k||[c.song,c.artist,c.release,c.studio,c.orig,...c.roles.map(r=>R[r].tr),...c.subs.map(r=>S[r].tr)].join(" ").toLocaleLowerCase("tr").includes(k)))
+    .sort((a,b)=>(b.year||0)-(a.year||0));
+};
+const render=()=>{
+  const L=list();
+  title.textContent=role==="all"?"Tüm projeler":role==="prod"&&sub!=="all"?`Prodüksiyon: ${S[sub].tr}`:R[role].tr;
+  strips.querySelectorAll(".ch").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.r===role)));
+  subsEl.hidden=role!=="prod";
+  subsEl.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===sub)));
+  rows.innerHTML=L.length?L.map(c=>`<tr>
+    <td><div class="t">${esc(c.song)}</div><div class="s">${esc(c.artist)}</div></td>
+    <td data-l="Rolüm"><div class="roles">${c.roles.map(r=>`<span class="tag" title="${esc(R[r].en)}">${esc(R[r].tr)}</span>`).join("")}${c.subs.map(r=>`<span class="tag sub" title="${esc(S[r].en)}">${esc(S[r].tr)}</span>`).join("")}</div><div class="orig">Kredide: ${esc(c.orig)}</div></td>
+    <td data-l="Plak şirketi">${esc(c.release||"–")}${c.studio?`<div class="s">${esc(c.studio)}</div>`:""}</td>
+    <td data-l="Yıl" class="yr">${esc(c.year||"–")}</td>
+    <td data-l="Dinle"><a href="${esc(c.link)}" rel="noopener">Dinle ↗</a></td>
+  </tr>`).join(""):`<tr><td colspan="5" class="empty">Bu başlıkta henüz proje yok.</td></tr>`;
+};
+strips.addEventListener("click",e=>{
+  const b=e.target.closest(".ch");if(!b)return;
+  role=b.dataset.r===role&&role!=="all"?"all":b.dataset.r;sub="all";
+  try{localStorage.setItem("credRole2",role)}catch(err){}
+  render();
+});
+subsEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sub=b.dataset.s;render()});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value;render()});
+
+const toast=document.getElementById("toast");
+document.getElementById("copy").addEventListener("click",async()=>{
+  const L=list();
+  const txt=L.map(c=>[`${c.artist} – ${c.song}${c.year?` (${c.year})`:""}`,[...c.roles.map(r=>R[r].en),...c.subs.map(r=>S[r].en)].join(", "),c.release,c.link].filter(Boolean).join(" | ")).join("\n");
+  try{await navigator.clipboard.writeText(txt);toast.textContent=`${L.length} proje panoya kopyalandı (roller İngilizce, stüdyolara göndermeye hazır).`}
+  catch(e){toast.textContent="Kopyalanamadı; listeyi seçip elle kopyalayabilirsin."}
+});
+render();
+}
+</script>
+</body>
+</html>
